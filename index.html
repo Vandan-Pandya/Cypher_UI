@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyan" data-theme-rev="bento-obsidian-v6">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYPHER // Autonomous AI Operating Interface</title>
+  <link rel="stylesheet" href="css/styles.css?v=8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body class="ai-surface-bg">
+  <div class="ambient-mesh"></div>
+
+  <!-- MAIN HUD WORKSPACE -->
+  <div id="hud-app" class="hud-container mode-full">
+
+    <!-- TOP FLOATING DOCK HEADER -->
+    <header class="hud-header">
+      <div class="brand-group">
+        <div class="brand-emblem">
+          <div class="emblem-pulse"></div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="svg-icon">
+            <path d="M12 2L20.66 7V17L12 22L3.34 17V7L12 2Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">CYPHER <span class="version-chip">OS 4.0</span></div>
+          <div class="brand-subtitle">AUTONOMOUS SYSTEM NEURAL INTERFACE</div>
+        </div>
+      </div>
+
+      <!-- CENTER TELEMETRY STATUS PILLS -->
+      <div class="header-telemetry">
+        <div class="telemetry-pill">
+          <span class="pill-dot status-online" id="connection-status-dot"></span>
+          <span class="pill-label">LINK</span>
+          <span class="pill-value" id="connection-status-text">STANDALONE (MOCK)</span>
+        </div>
+
+        <div class="telemetry-pill clock-pill">
+          <span class="pill-label">SYS TIME</span>
+          <span class="pill-value" id="clock-local">00:00:00</span>
+        </div>
+      </div>
+
+      <!-- RIGHT ICON TOOLBAR (MINIMAL 3 CONTROLS) -->
+      <div class="header-actions">
+        <button id="btn-voice-toggle" class="hud-btn hud-btn-icon active" title="Toggle Voice Synthesis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="svg-sm">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" y1="19" x2="12" y2="23" />
+          </svg>
+          <span class="btn-label">VOICE</span>
+        </button>
+
+        <div class="theme-dropdown">
+          <button id="btn-theme-trigger" class="hud-btn hud-btn-icon" title="Switch Visual Theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="svg-sm">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" fill-opacity="0.25" />
+            </svg>
+            <span class="btn-label">THEME</span>
+          </button>
+          <div class="theme-menu" id="theme-menu">
+            <button class="theme-option active" data-theme="cyan"><span class="swatch swatch-cyan"></span> Obsidian
+              Ice</button>
+            <button class="theme-option" data-theme="violet"><span class="swatch swatch-violet"></span> Cobalt ×
+              Violet</button>
+            <button class="theme-option" data-theme="crimson"><span class="swatch swatch-crimson"></span> Tactical
+              Crimson</button>
+            <button class="theme-option" data-theme="arctic"><span class="swatch swatch-arctic"></span> Arctic
+              Studio</button>
+          </div>
+        </div>
+
+        <button id="btn-settings-toggle" class="hud-btn hud-btn-primary" title="System & Backend Configuration">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="svg-sm">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span class="btn-label">CONFIG</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN 3-COLUMN BENTO WORKSPACE -->
+    <main class="hud-body">
+
+      <!-- LEFT COLUMN: SYSTEM INTELLIGENCE & AUTOMATIONS -->
+      <aside class="hud-panel hud-left-panel">
+
+        <!-- WIDGET 1: LIVE COMPUTE & MEMORY SPARKLINE MONITOR -->
+        <section class="bento-card">
+          <div class="card-header">
+            <span class="card-kicker">SYSTEM TELEMETRY</span>
+            <span class="live-badge"><span class="live-dot-sm"></span> LIVE</span>
+          </div>
+
+          <!-- Dual Metric Split Row -->
+          <div class="metric-split-grid">
+            <div class="metric-tile">
+              <div class="metric-ring-mini">
+                <svg class="gauge-svg" viewBox="0 0 100 100">
+                  <circle class="gauge-track" cx="50" cy="50" r="40"></circle>
+                  <circle class="gauge-fill cpu-fill" id="gauge-cpu-fill" cx="50" cy="50" r="40"></circle>
+                </svg>
+                <div class="metric-ring-val"><span id="cpu-percent">24</span>%</div>
+              </div>
+              <div class="metric-info">
+                <div class="metric-name">CPU LOAD</div>
+                <div class="metric-sub" id="cpu-detail">8 CORES @ 3.8 GHz</div>
+              </div>
+            </div>
+
+            <div class="metric-tile">
+              <div class="metric-ring-mini">
+                <svg class="gauge-svg" viewBox="0 0 100 100">
+                  <circle class="gauge-track" cx="50" cy="50" r="40"></circle>
+                  <circle class="gauge-fill ram-fill" id="gauge-ram-fill" cx="50" cy="50" r="40"></circle>
+                </svg>
+                <div class="metric-ring-val"><span id="ram-percent">48</span>%</div>
+              </div>
+              <div class="metric-info">
+                <div class="metric-name">MEMORY</div>
+                <div class="metric-sub" id="ram-detail">7.6 / 16.0 GB</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real-Time Scrolling Sparkline Canvas -->
+          <div class="sparkline-box">
+            <div class="sparkline-legend">
+              <span><i class="dot-cpu"></i> CPU HISTORY</span>
+              <span><i class="dot-ram"></i> RAM HISTORY</span>
+            </div>
+            <canvas id="telemetry-sparkline" width="400" height="92"></canvas>
+          </div>
+
+          <!-- Compact I/O & Power Bars -->
+          <div class="io-bars-grid">
+            <div class="stat-bar-item">
+              <div class="stat-bar-labels">
+                <span>NET I/O</span>
+                <span id="net-rate">1.4 MB/s</span>
+              </div>
+              <div class="stat-progress">
+                <div class="progress-bar-inner net-bar" id="net-bar" style="width: 35%;"></div>
+              </div>
+            </div>
+            <div class="stat-bar-item">
+              <div class="stat-bar-labels">
+                <span>POWER</span>
+                <span id="power-stat">96% AC</span>
+              </div>
+              <div class="stat-progress">
+                <div class="progress-bar-inner power-bar" id="power-bar" style="width: 96%;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WIDGET 2: NEURAL SUBSYSTEM MATRIX -->
+        <section class="bento-card">
+          <div class="card-header">
+            <span class="card-kicker">SUBSYSTEM MATRIX</span>
+            <span class="card-meta">4/4 NOMINAL</span>
+          </div>
+          <div class="subsystem-grid">
+            <div class="subsys-pill"><span class="subsys-led online"></span> AGENT KERNEL</div>
+            <div class="subsys-pill"><span class="subsys-led online"></span> VOICE STT</div>
+            <div class="subsys-pill"><span class="subsys-led online"></span> TTS ENGINE</div>
+            <div class="subsys-pill"><span class="subsys-led online"></span> OS BRIDGE</div>
+          </div>
+        </section>
+
+        <!-- WIDGET 3: QUICK SYSTEM MACROS & ROUTINE TIMELINE -->
+        <section class="bento-card flex-grow">
+          <div class="card-header">
+            <span class="card-kicker">COMMAND MACROS</span>
+            <span class="badge" id="active-tasks-count">2 ACTIVE</span>
+          </div>
+
+          <div class="action-grid">
+            <button class="action-card" data-cmd="open_terminal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="macro-svg">
+                <polyline points="4 17 10 11 4 5" />
+                <line x1="12" y1="19" x2="20" y2="19" />
+              </svg>
+              <span class="action-text">PowerShell</span>
+            </button>
+            <button class="action-card" data-cmd="open_code">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="macro-svg">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+              <span class="action-text">VS Code</span>
+            </button>
+            <button class="action-card" data-cmd="clean_temp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="macro-svg">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                <path d="M10 11v6M14 11v6" />
+              </svg>
+              <span class="action-text">Clean Temp</span>
+            </button>
+            <button class="action-card" data-cmd="sys_health">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="macro-svg">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg>
+              <span class="action-text">Diagnostic</span>
+            </button>
+          </div>
+
+          <div class="task-queue-section">
+            <div class="task-queue-header">
+              <span>EXECUTION TIMELINE</span>
+            </div>
+            <div class="task-queue-list" id="task-queue-list"></div>
+          </div>
+        </section>
+
+      </aside>
+
+      <!-- CENTER STAGE: COGNITIVE PIPELINE + HOLOGRAPHIC CORE -->
+      <section class="hud-panel hud-center-panel">
+
+        <!-- 5-STAGE COGNITIVE PIPELINE STEPPER -->
+        <div class="cognitive-pipeline">
+          <div class="pipeline-steps" id="pipeline-steps">
+            <span class="pipe-step active" data-stage="IDLE">IDLE</span>
+            <span class="pipe-sep"></span>
+            <span class="pipe-step" data-stage="LISTENING">LISTEN</span>
+            <span class="pipe-sep"></span>
+            <span class="pipe-step" data-stage="PROCESSING">THINK</span>
+            <span class="pipe-sep"></span>
+            <span class="pipe-step" data-stage="EXECUTING">EXEC</span>
+            <span class="pipe-sep"></span>
+            <span class="pipe-step" data-stage="SPEAKING">SPEAK</span>
+          </div>
+          <div class="status-content">
+            <span class="agent-mode-badge" id="agent-state-badge">STATE: READY</span>
+            <span class="agent-mode-detail" id="agent-state-detail">Neural subroutines initialized. Awaiting user
+              command.</span>
+          </div>
+        </div>
+
+        <!-- 3D QUANTUM NEURAL CORE -->
+        <div class="reactor-canvas-wrapper" id="reactor-container">
+          <canvas id="reactor-canvas" width="600" height="600"></canvas>
+
+          <div class="hud-ring-overlay">
+            <div class="hud-compass-north">CORE // 01</div>
+            <div class="hud-compass-east">SYNC 98.4</div>
+            <div class="hud-compass-south">QUANTUM MESH</div>
+            <div class="hud-compass-west">SEC L4</div>
+          </div>
+
+          <!-- CENTRAL INTERACTIVE MIC ORB -->
+          <button id="btn-core-mic" class="core-mic-trigger" title="Click to Speak to Cypher">
+            <div class="mic-inner-icon">
+              <svg viewBox="0 0 24 24" class="svg-mic">
+                <path fill="currentColor"
+                  d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
+                <path fill="currentColor"
+                  d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+              </svg>
+            </div>
+            <span class="mic-pulse-hint">SPEAK</span>
+          </button>
+        </div>
+
+        <!-- BOTTOM ACOUSTIC WAVEFORM -->
+        <div class="center-bottom-dock">
+          <div class="audio-waveform-container">
+            <canvas id="waveform-canvas" width="580" height="48"></canvas>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- FLOATING CHAT POPOVER DRAWER (OPENED VIA BOTTOM-RIGHT CIRCLE) -->
+    <aside id="chat-drawer" class="hud-panel hud-right-panel hidden">
+
+      <div class="chat-header">
+        <div class="conv-selector-group">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="svg-sm chat-icon-svg">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <select id="select-conversation" class="hud-select">
+            <option value="default">Session // Current Stream</option>
+          </select>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <button id="btn-new-chat" class="hud-btn hud-btn-sm" title="Start New Thread">
+            <span>+ NEW</span>
+          </button>
+          <button id="btn-close-chat" class="modal-close" title="Minimize Chat">&times;</button>
+        </div>
+      </div>
+
+      <div class="messages-container" id="messages-container">
+        <div class="message-card message-agent">
+          <div class="msg-header">
+            <span class="msg-avatar">CYPHER</span>
+            <span class="msg-tag">SYSTEM AGENT</span>
+            <span class="msg-time" id="welcome-time">NOW</span>
+          </div>
+          <div class="msg-body">
+            <p>Greetings, Operator. <strong>Cypher Neural OS</strong> is active and ready.</p>
+            <p>Issue voice directives via the central core or type commands below to orchestrate local workflows and
+              inspect telemetry.</p>
+          </div>
+          <div class="msg-callout">
+            <span class="callout-bullet">●</span>
+            <span class="callout-text">Subsystems verified. Ready for instructions.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLOATING COMPOSER BAR -->
+      <div class="directive-input-tray">
+        <div class="input-mode-bar">
+          <div class="mode-segmented">
+            <button class="mode-tab active" data-mode="nlp" id="tab-mode-nlp">AI Directive</button>
+            <button class="mode-tab" data-mode="cmd" id="tab-mode-cmd">PowerShell</button>
+          </div>
+          <span class="key-hint">ENTER to send</span>
+        </div>
+
+        <form id="directive-form" class="directive-form" onsubmit="return false;">
+          <div class="input-box-wrapper">
+            <span class="terminal-prompt" id="terminal-prompt-indicator">&gt;</span>
+            <textarea id="directive-input" rows="1" placeholder="Ask Cypher or run a command..." autocomplete="off"
+              spellcheck="false"></textarea>
+          </div>
+
+          <button type="submit" id="btn-dispatch" class="dispatch-btn" title="Execute Directive">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="svg-sm">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+    </aside>
+
+    <!-- FLOATING CIRCULAR CHAT LAUNCHER -->
+    <button id="btn-chat-fab" class="chat-fab-btn" title="Open Cypher Chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chat-fab-icon">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+      <span id="chat-unread-dot" class="chat-unread-dot hidden"></span>
+    </button>
+
+    <!-- BOTTOM SYSTEM STATUS BAR -->
+    <footer class="hud-footer">
+      <div class="ticker-prefix">
+        <span class="live-dot"></span>
+        <span>KERNEL</span>
+      </div>
+      <div class="ticker-viewport">
+        <div class="ticker-text" id="ticker-feed">
+          Cypher OS 4.0 initialized // Local agent bridge on :8000 // Hardware sensors nominal // Ready for automation
+          directives.
+        </div>
+      </div>
+      <div class="ticker-meta">
+        <span id="socket-status-label">SOCKET: STANDBY</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- COMPACT FLOATING HUD WIDGET -->
+  <div id="compact-hud" class="compact-hud-widget hidden">
+    <div class="compact-drag-handle">
+      <span class="compact-brand">CYPHER // MINI</span>
+      <button id="btn-expand-hud" class="compact-btn" title="Expand Full Dashboard">⤢</button>
+    </div>
+    <div class="compact-body">
+      <div class="compact-reactor-box">
+        <canvas id="compact-canvas" width="120" height="120"></canvas>
+        <button id="btn-compact-mic" class="compact-mic-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15">
+            <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
+            <path
+              d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+          </svg>
+        </button>
+      </div>
+      <div class="compact-info">
+        <div class="compact-status" id="compact-status-text">READY</div>
+        <div class="compact-stats">
+          <span>CPU: <strong id="compact-cpu">24%</strong></span>
+          <span>RAM: <strong id="compact-ram">48%</strong></span>
+        </div>
+        <form id="compact-form" class="compact-input-row" onsubmit="return false;">
+          <input type="text" id="compact-input" placeholder="Ask Cypher..." autocomplete="off">
+          <button type="submit">→</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIGURATION / SETTINGS MODAL -->
+  <div id="settings-modal" class="hud-modal-overlay hidden">
+    <div class="hud-modal">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span>SYSTEM &amp; BACKEND CONFIGURATION</span>
+        </div>
+        <button id="btn-close-settings" class="modal-close">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="config-group">
+          <label class="config-label">// FASTAPI CENTRAL SERVER URL</label>
+          <div class="input-with-button">
+            <input type="text" id="config-backend-url" class="hud-input" value="http://localhost:8000"
+              placeholder="http://localhost:8000">
+            <button id="btn-test-connection" class="hud-btn hud-btn-secondary">TEST LINK</button>
+          </div>
+          <div class="config-hint">Connects to your Mini Jarvis FastAPI backend (auth, conversations, agent routes).
+          </div>
+        </div>
+
+        <div class="config-group">
+          <label class="config-label">// WEBSOCKET AGENT BRIDGE URL</label>
+          <input type="text" id="config-ws-url" class="hud-input" value="ws://localhost:8000/ws"
+            placeholder="ws://localhost:8000/ws">
+          <div class="config-hint">For live streaming agent tool logs and telemetry updates.</div>
+        </div>
+
+        <div class="config-group auth-group">
+          <label class="config-label">// AUTHENTICATION STATUS</label>
+          <div class="auth-status-bar" id="auth-status-display">
+            <span class="auth-status-tag" id="auth-tag">GUEST (OFFLINE MODE)</span>
+            <span class="auth-username" id="auth-username-label"></span>
+          </div>
+
+          <div class="auth-action-row">
+            <button id="btn-open-login" class="hud-btn hud-btn-secondary">LOGIN TO BACKEND</button>
+            <button id="btn-open-register" class="hud-btn hud-btn-outline">REGISTER ACCOUNT</button>
+            <button id="btn-logout" class="hud-btn hud-btn-danger hidden">DISCONNECT / LOGOUT</button>
+          </div>
+        </div>
+
+        <div class="config-group">
+          <label class="config-label">// VOICE SYNTHESIS (TTS)</label>
+          <div class="voice-controls-grid">
+            <div>
+              <span class="field-label">VOICE PROFILE:</span>
+              <div style="display: flex; gap: 6px; align-items: center;">
+                <select id="config-voice-select" class="hud-select" style="flex: 1;"></select>
+                <button type="button" id="btn-test-voice" class="hud-btn hud-btn-secondary hud-btn-sm"
+                  title="Preview Voice">TEST</button>
+              </div>
+            </div>
+            <div>
+              <span class="field-label">PITCH:</span>
+              <input type="range" id="config-voice-pitch" min="0.5" max="1.5" step="0.05" value="0.95"
+                class="hud-range">
+            </div>
+            <div>
+              <span class="field-label">RATE / SPEED:</span>
+              <input type="range" id="config-voice-rate" min="0.8" max="1.4" step="0.05" value="1.05" class="hud-range">
+            </div>
+          </div>
+        </div>
+
+        <div class="config-group">
+          <label class="config-label">// HUD AUDIO SFX VOLUME</label>
+          <input type="range" id="config-sfx-volume" min="0" max="1" step="0.05" value="0.4" class="hud-range">
+          <div class="auth-action-row" style="margin-top: 8px;">
+            <button type="button" id="btn-sound-toggle" class="hud-btn hud-btn-secondary active">UI SFX: ON</button>
+            <button type="button" id="btn-view-toggle" class="hud-btn hud-btn-outline">SWITCH TO MINI HUD</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-save-settings" class="hud-btn hud-btn-primary">APPLY &amp; SAVE CONFIG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div id="auth-modal" class="hud-modal-overlay hidden">
+    <div class="hud-modal auth-dialog">
+      <div class="modal-header">
+        <div class="modal-title" id="auth-modal-title">
+          <span>CYPHER AUTHENTICATION</span>
+        </div>
+        <button id="btn-close-auth" class="modal-close">&times;</button>
+      </div>
+
+      <form id="auth-form" class="modal-body">
+        <div class="config-group" id="group-username">
+          <label class="config-label">OPERATOR USERNAME</label>
+          <input type="text" id="auth-input-username" class="hud-input" placeholder="e.g. TonyStark">
+        </div>
+
+        <div class="config-group">
+          <label class="config-label">EMAIL ADDRESS</label>
+          <input type="email" id="auth-input-email" class="hud-input" required placeholder="operator@cypher.net">
+        </div>
+
+        <div class="config-group">
+          <label class="config-label">PASSWORD</label>
+          <input type="password" id="auth-input-password" class="hud-input" required minlength="8"
+            placeholder="••••••••••••">
+        </div>
+
+        <div class="auth-error-msg hidden" id="auth-error-msg"></div>
+
+        <div class="auth-modal-buttons">
+          <button type="submit" id="btn-auth-submit" class="hud-btn hud-btn-primary full-width">AUTHENTICATE</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="js/app.js?v=7"></script>
+</body>
+
+</html>
